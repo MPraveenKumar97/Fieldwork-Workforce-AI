@@ -1,0 +1,39 @@
+
+Thanks for using JUnit! Support its development at https://junit.org/sponsoring
+
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ WorkforceTest ✔
+│  │  ├─ graphOrder() ✔
+│  │  ├─ jobText() ✔
+│  │  ├─ excludesSubstring() ✔
+│  │  ├─ refusalFinal() ✔
+│  │  ├─ blankInput() ✔
+│  │  ├─ validatesOffice() ✔
+│  │  ├─ knownTicket() ✔
+│  │  ├─ unrelatedBenefit() ✔
+│  │  ├─ evaluation() ✔
+│  │  ├─ uploadPdf() ✔
+│  │  └─ onceOnly() ✔
+│  └─ ModelTest ✔
+│     ├─ rejectsUnknownTopic() ✔
+│     ├─ passesEvidence() ✔
+│     ├─ gracefulFailure() ✔
+│     └─ acceptsKnownTopic() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 1763 ms
+[         5 containers found      ]
+[         0 containers skipped    ]
+[         5 containers started    ]
+[         0 containers aborted    ]
+[         5 containers successful ]
+[         0 containers failed     ]
+[        15 tests found           ]
+[         0 tests skipped         ]
+[        15 tests started         ]
+[         0 tests aborted         ]
+[        15 tests successful      ]
+[         0 tests failed          ]
+

@@ -1,0 +1,35 @@
+HR01|18|How many days of annual leave do I get?
+HR01|5|Can I carry forward unused vacation days?
+HR01|31 March|When do carried over leave days expire?
+HR02|10|What is my sick leave entitlement?
+HR02|2|When do I need a medical certificate for sick leave?
+HR03|Tuesday|Which days must Hyderabad staff work in the office?
+HR03|lead|Can I change my remote work days?
+HR04|24,000|How much can I claim for professional courses?
+HR04|approval|Do I need approval before buying a certification?
+HR05|14|When must I file travel expenses?
+HR05|Trip Desk|Where should I book my business trip?
+HR06|9:30|What time do new hires report on the first day?
+HR06|photo ID|What should I bring to reception when joining?
+HR07|48|When must I complete security training?
+HR07|48|When do I enable multi factor authentication?
+HR08|immediately|My work laptop was stolen. What now?
+HR08|asset|Which identifier is needed for a lost laptop?
+HR09|last working day|When are salaries paid?
+HR09|15th|What is the cutoff for updating payroll bank details?
+HR10|90|How long is probation?
+HR10|final week|When is my probation review?
+HR11|consent|Do I need consent for an employee referral?
+HR11|careers portal|Where do I submit a referral?
+HR12|4 PM|By when should I book a late shift cab?
+HR12|9 PM|Which shifts qualify for office transport?
+-||Is lunch free?
+-||Can I bring pets to the office?
+-||Does the company cover dental care?
+-||What is the parental leave allowance?
+-||What is the dress code?
+-||Do we get equity grants?
+-||What are the cafeteria opening hours?
+-||How much is the referral bonus?
+-||Who is the CEO?
+-||What is the annual salary hike?

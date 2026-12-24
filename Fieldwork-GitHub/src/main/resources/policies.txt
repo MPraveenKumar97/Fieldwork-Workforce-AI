@@ -1,0 +1,12 @@
+HR01|Annual leave|Full-time staff receive 18 paid annual leave days per calendar year. Carry over up to 5 unused days into the next year and use them by 31 March. Request planned leave in People Desk at least 7 days ahead.
+HR02|Sick leave|Employees receive 10 paid sick days per year. Notify your manager before your shift. A medical certificate is required after 2 consecutive sick days.
+HR03|Hybrid schedule|Hyderabad staff work in the office on Tuesday and Thursday. Ask your lead for written approval before changing remote work days.
+HR04|Learning allowance|Each employee can claim up to INR 24,000 per year for courses and professional certifications. Get manager approval before purchasing and submit the receipt within 30 days.
+HR05|Business travel|Book business travel through Trip Desk after manager approval. File travel expenses with itemised receipts within 14 days of returning.
+HR06|First day|New hires report to Hyderabad reception at 9:30 AM on day one with a photo ID. Collect a badge and laptop, then meet the assigned buddy.
+HR07|Information security|Complete security awareness training and enable multi-factor authentication within 48 hours of joining. Never share passwords.
+HR08|Equipment loss|Report a lost or stolen company laptop to the IT service desk immediately. Give the device asset number and notify your manager.
+HR09|Payroll|Monthly salaries are credited on the last working day. Update bank account details in People Desk by the 15th for the current payroll cycle.
+HR10|Probation|The probation period lasts 90 days. The manager schedules a review in the final week and records feedback in People Desk.
+HR11|Referral programme|Submit employee referrals through the careers portal before the candidate applies. Obtain the candidate's consent before sharing their resume.
+HR12|Office transport|Reserve a late shift cab in Ride Desk by 4 PM. Transport is available for shifts ending after 9 PM in Hyderabad.

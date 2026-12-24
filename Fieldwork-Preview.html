@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fieldwork | Try the skills planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#123636;font:16px/1.5 system-ui}header{background:#103033;color:white;padding:22px 6%;font-weight:700}header span{color:#aeefaa;float:right;font-weight:400}main{max-width:1060px;padding:20px;margin:auto}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.5px;line-height:1.1;margin-bottom:10px}p{color:#47635e;margin:8px 0 20px}section{display:grid;grid-template-columns:2fr 3fr;gap:20px;align-items:start}article{background:white;padding:24px;border-radius:16px;border:1px solid #dbe3dc}select,button{background:white;color:inherit;font:inherit;border:1px solid #c4d4cc;border-radius:8px;padding:9px;cursor:pointer}select{width:100%;margin:8px 0 20px}#checks{display:grid;grid-template-columns:1fr 1fr;gap:13px 3px;margin:15px 0 22px}input{accent-color:#126654}button{font-size:14px;margin:3px}button:first-of-type{background:#116152;color:white}h2{margin:0;font-size:22px}li{padding:10px 0;border-top:1px solid #e0e7e1}li div{color:#48605b;font-size:14px}ol{margin-bottom:0;padding-left:24px}small{color:#376755;font-weight:bold}footer{margin:18px 0;font-size:14px}@media(max-width:750px){section{grid-template-columns:1fr}header span{font-size:12px}}
+</style>
+<header>Fieldwork <span>Offline preview · Synthetic data</span></header><main>
+<h1>What should you learn next?</h1><p>Choose a target role and tick the skills you already have. The plan puts prerequisites first and counts each exercise once.</p>
+<section><article><label for="role"><b>Target role</b></label><select id="role"></select><b>Current skills</b><div id="checks"></div><button id="extend">Add REST, Spring Boot &amp; LLMs</button><button id="reset">Reset example</button></article>
+<article aria-live="polite"><small>LEARNING PATH</small><h2 id="total"></h2><p id="gaps"></p><ol id="plan"></ol></article></section>
+<footer>Hours are fictional estimates. This browser example uses the same course data and prerequisite order as the Java app. It runs independently of the server and does not assess proficiency.</footer></main>
+<script>
+const courses={"Java": {"hours": 6, "before": [], "exercise": "Design a ticket class and test its state changes."}, "SQL": {"hours": 4, "before": [], "exercise": "Join employee and course tables and find missing completions."}, "REST": {"hours": 4, "before": [], "exercise": "Design a JSON endpoint with a 400 error case."}, "Spring Boot": {"hours": 6, "before": ["Java", "REST"], "exercise": "Build and test a Spring controller."}, "LLMs": {"hours": 3, "before": [], "exercise": "Compare two prompts on five employee questions."}, "Embeddings": {"hours": 4, "before": ["LLMs"], "exercise": "Rank five policies by cosine similarity."}, "RAG": {"hours": 5, "before": ["Embeddings", "REST"], "exercise": "Return source IDs and abstain on an unknown question."}, "Agents": {"hours": 5, "before": ["RAG"], "exercise": "Implement a tool router with a human approval step."}, "Testing": {"hours": 3, "before": ["Java"], "exercise": "Write regression tests for duplicate approvals."}, "Python": {"hours": 5, "before": [], "exercise": "Clean a CSV and report duplicate rows."}, "Analytics": {"hours": 4, "before": ["SQL", "Python"], "exercise": "Calculate weekly completion rates and check denominators."}, "Troubleshooting": {"hours": 3, "before": [], "exercise": "Reproduce a failed import and document the cause."}},roles={"Associate AI Engineer": ["Java", "REST", "Spring Boot", "LLMs", "RAG", "Agents", "Testing"], "Java Developer": ["Java", "Spring Boot", "SQL", "Testing"], "Data Analyst": ["SQL", "Analytics"], "Support Engineer": ["SQL", "REST", "Troubleshooting"]},$=id=>document.getElementById(id)
+for(let r of Object.keys(roles))$('role').add(new Option(r,r))
+for(let skill in courses){let label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.value=skill;label.append(box,' '+skill);$('checks').append(label)}
+const inputs=[...document.querySelectorAll('input')]
+function draw(){
+ let known=inputs.filter(x=>x.checked).map(x=>x.value),list=[],needs=roles[$('role').value].filter(k=>!known.includes(k))
+ function add(k){if(known.includes(k)||list.includes(k))return;courses[k].before.forEach(add);list.push(k)}
+ needs.forEach(add)
+ $('total').textContent=list.reduce((n,k)=>n+courses[k].hours,0)+' hours · '+list.length+' exercises'
+ $('gaps').textContent=needs.length?'Role gaps — '+needs.join(', '):'All listed requirements covered.'
+ $('plan').replaceChildren()
+ for(let k of list){let li=document.createElement('li'),b=document.createElement('b'),div=document.createElement('div');b.textContent=k+' · '+courses[k].hours+'h';div.textContent=courses[k].exercise;li.append(b,div);$('plan').append(li)}
+}
+function reset(){$('role').selectedIndex=0;inputs.forEach(x=>x.checked=['Java','SQL','Python','Troubleshooting'].includes(x.value));draw()}
+$('reset').onclick=reset;$('extend').onclick=()=>{for(let x of inputs)if(['REST','Spring Boot','LLMs'].includes(x.value))x.checked=true;draw()};document.onchange=draw;reset()
+</script></html>

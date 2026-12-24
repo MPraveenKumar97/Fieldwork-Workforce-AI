@@ -1,0 +1,44 @@
+PASS HR01 HR01 0.799 6ms How many days of annual leave do I get?
+PASS HR01 HR01 0.448 2ms Can I carry forward unused vacation days?
+PASS HR01 HR01 0.594 2ms When do carried over leave days expire?
+PASS HR02 HR02 0.645 3ms What is my sick leave entitlement?
+PASS HR02 HR02 0.692 3ms When do I need a medical certificate for sick leave?
+PASS HR03 HR03 0.669 1ms Which days must Hyderabad staff work in the office?
+PASS HR03 HR03 0.453 2ms Can I change my remote work days?
+PASS HR04 HR04 0.702 2ms How much can I claim for professional courses?
+MISS HR04 - 0.394 2ms Do I need approval before buying a certification?
+PASS HR05 HR05 0.585 1ms When must I file travel expenses?
+PASS HR05 HR05 0.529 2ms Where should I book my business trip?
+PASS HR06 HR06 0.479 1ms What time do new hires report on the first day?
+PASS HR06 HR06 0.431 1ms What should I bring to reception when joining?
+PASS HR07 HR07 0.591 1ms When must I complete security training?
+PASS HR07 HR07 0.502 1ms When do I enable multi factor authentication?
+PASS HR08 HR08 0.697 1ms My work laptop was stolen. What now?
+PASS HR08 HR08 0.542 1ms Which identifier is needed for a lost laptop?
+PASS HR09 HR09 0.595 1ms When are salaries paid?
+PASS HR09 HR09 0.595 2ms What is the cutoff for updating payroll bank details?
+PASS HR10 HR10 0.804 1ms How long is probation?
+PASS HR10 HR10 0.718 1ms When is my probation review?
+PASS HR11 HR11 0.536 5ms Do I need consent for an employee referral?
+PASS HR11 HR11 0.614 2ms Where do I submit a referral?
+PASS HR12 HR12 0.567 2ms By when should I book a late shift cab?
+PASS HR12 HR12 0.648 1ms Which shifts qualify for office transport?
+PASS - - 0.137 2ms Is lunch free?
+PASS - - 0.218 2ms Can I bring pets to the office?
+PASS - - 0.120 1ms Does the company cover dental care?
+MISS - HR01 0.500 5ms What is the parental leave allowance?
+PASS - - 0.149 1ms What is the dress code?
+PASS - - 0.198 1ms Do we get equity grants?
+PASS - - 0.236 1ms What are the cafeteria opening hours?
+MISS - HR11 0.413 1ms How much is the referral bonus?
+PASS - - 0.125 1ms Who is the CEO?
+PASS - - 0.344 1ms What is the annual salary hike?
+Expected ID + phrase or correct refusal 32/35. Top source 24/25. First citation 24/26 returned. Correct refusals 8/10. Unsupported answers 2/10. Median 1ms, p95 5ms.
+PASS KB01 KB01 0.878 Database connection failed after changing configuration
+PASS KB02 KB02 0.86 SSO login stuck in a redirect loop
+PASS KB03 KB03 0.776 Permission denied on a shared folder
+PASS KB04 KB04 0.861 CSV import fails with an invalid column
+PASS KB05 KB05 0.768 Slow dashboard and report timeouts
+PASS KB06 KB06 0.702 Notification emails never arrive
+PASS   0.101 My chair is broken
+PASS   0.047 Can I claim food expenses?

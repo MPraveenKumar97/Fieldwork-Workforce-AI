@@ -1,0 +1,8 @@
+KB01|Database connection failed after changing configuration
+KB02|SSO login stuck in a redirect loop
+KB03|Permission denied on a shared folder
+KB04|CSV import fails with an invalid column
+KB05|Slow dashboard and report timeouts
+KB06|Notification emails never arrive
+|My chair is broken
+|Can I claim food expenses?

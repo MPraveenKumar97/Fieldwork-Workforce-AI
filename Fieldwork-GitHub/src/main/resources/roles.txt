@@ -1,0 +1,4 @@
+Associate AI Engineer|Java,REST,Spring Boot,LLMs,RAG,Agents,Testing|Model sandbox,Source repository
+Java Developer|Java,Spring Boot,SQL,Testing|Source repository,Development database
+Data Analyst|SQL,Analytics|Reporting workspace,Read-only warehouse
+Support Engineer|SQL,REST,Troubleshooting|Ticket queue,Log viewer

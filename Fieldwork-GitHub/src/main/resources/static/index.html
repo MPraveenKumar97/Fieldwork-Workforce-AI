@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork • Workforce lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152e32;background:#f4f6f3;font:15px/1.55 system-ui}header{background:#102f32;color:white}
+.wrap{max-width:1170px;margin:auto;padding:0 30px}.bar,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between;padding:20px 0 16px}
+strong{font-size:21px;letter-spacing:-.8px}.logo{display:inline-flex;gap:3px;align-items:end;margin-right:10px}.logo i{background:#bafaac;width:6px;height:15px;transform:skew(-17deg)}.logo i+i{height:22px}.logo i:last-child{height:11px}
+small,.tag,label{font-size:12px;font-weight:650;letter-spacing:.4px}.tag{color:#29664d;border-radius:6px;background:#e1f1df;padding:5px 9px;display:inline-block;margin:3px 5px 3px 0}header small{color:#c6e5d9}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #cedbd5;border-radius:9px;background:white;padding:10px 14px}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{background:#e6f3ed;color:#103e36}button:disabled{opacity:.6}nav button{color:#bcd4d1;background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 15px 14px}nav button.active{color:white;border-color:#bafaac}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.1;letter-spacing:-1.8px;margin:36px 0 10px}p{margin:6px 0 16px;color:#526568}h2{font-size:20px;margin:0 0 12px;letter-spacing:-.5px}h3{font-size:15px;margin:14px 0 4px}
+main{display:grid;grid-template-columns:38% 1fr;gap:22px;align-items:start;margin:24px 0}article{background:white;border-radius:17px;border:1px solid #dce4de;padding:26px;min-width:0;overflow-wrap:anywhere}article:first-child{box-shadow:0 4px 18px #283e3610}label{display:block;margin-bottom:15px}input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:6px;font-weight:400;letter-spacing:0;font-size:15px}textarea{resize:vertical;min-height:95px}input[type=file]{font-size:13px}.primary{background:#116152;color:white;border:none;padding:13px 18px}.full{width:100%}details,.box{border-top:1px solid #e1e7e5;margin-top:17px;padding-top:15px}summary{cursor:pointer;color:#34665d;font-weight:600;font-size:14px}.hero{background:#eff6ec;border-radius:12px;padding:17px;margin:12px 0;white-space:pre-line}.metric{font-size:28px;letter-spacing:-1px;font-weight:650;line-height:1.3}.step{display:grid;grid-template-columns:33px 1fr;gap:12px;align-items:start;padding:13px 0;border-bottom:1px solid #e7ece8}.num{background:#e4efe8;text-align:center;border-radius:9px;font-weight:700;padding:4px}.step p{margin:3px 0}footer{padding:10px 0 36px;color:#617573;font-size:13px}.sample{background:none;border:0;padding:5px 0;color:#126155;font-size:13px;text-align:left}
+@media(max-width:760px){main{grid-template-columns:1fr}.wrap{padding:0 16px}nav{gap:0}nav button{padding:10px 7px;font-size:12px}article{padding:20px}}
+</style>
+<header><div class="wrap"><div class="bar"><strong><span class="logo"><i></i><i></i><i></i></span>Fieldwork</strong><small>● &nbsp; Local demo &nbsp; / &nbsp; Synthetic data</small></div><nav></nav></div></header>
+<div class="wrap"><h1></h1><p id="intro"></p><main><article><form></form><div id="extras"></div></article><article aria-live="polite" id="result"></article></main>
+<footer>Fieldwork &nbsp; / &nbsp; Java 21 · Spring Boot · MiniLM &nbsp; / &nbsp; Use fictional data only. Restart to clear this session.</footer></div>
+<script>
+const $=s=>document.querySelector(s), form=$('form'),out=$('#result')
+const pages=[
+ ['Knowledge','Employee knowledge','Ask about workplace policies and inspect the evidence behind each answer.','ask','Search policies'],
+ ['Skills','Skills planner','Compare a profile with a role and explore the prerequisites behind each recommendation.','skills','Build learning path'],
+ ['Onboarding','First week planner','Prepare a five-day plan and review simulated access requests before approval.','onboard','Prepare first week'],
+ ['Support','Technical support','Route an issue to a playbook and review possible causes before escalating.','support','Triage issue']]
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const tag=t=>'<span class="tag">'+esc(t)+'</span>',title=t=>'<h2>'+esc(t)+'</h2>',box=t=>'<div class="hero">'+esc(t)+'</div>'
+const field=(t,k,v)=>'<label>'+t+'<textarea maxlength="2000" name="'+k+'">'+esc(v)+'</textarea></label>'
+const steps=items=>items.map(([a,b],i)=>'<div class="step"><span class="num">'+(i+1)+'</span><div><b>'+esc(a)+'</b><p>'+esc(b)+'</p></div></div>').join('')
+const sources=hits=>hits.map(h=>'<div class="box">'+tag(h.id)+' <b>'+esc(h.title)+'</b> · '+h.score+' similarity<p>'+esc(h.text)+'</p></div>').join('')
+let version=0,roles=[],current=0
+async function api(path,data){
+ const r=await fetch('/api/'+path,data instanceof FormData?{method:'POST',body:data}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const x=await r.json()
+ if(!r.ok)throw Error(x.error||'Check your input.')
+ return x
+}
+function show(i){
+ current=i;version++
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j))
+ $('h1').textContent=pages[i][1];$('#intro').textContent=pages[i][2]
+ const role='<label>Target role<select name="role">'+roles.map(r=>'<option '+(i===2&&r==='Java Developer'?'selected':'')+'>'+esc(r)+'</option>').join('')+'</select></label>'
+ const fields=[field('Your question','question','How many days of annual leave do I get and how many can I carry forward?'),
+ role+field('Current skills · comma separated','skills','Java, Python, SQL, technical troubleshooting')+'<details><summary>Use a custom job description</summary>'+field('Overrides the selected role','description','')+'</details><br>',
+ role+'<label>Office<input name="office" value="Hyderabad" readonly></label>'+field('Current skills','skills','Java, SQL'),
+ field('Describe the issue','issue','Database connection failed after a configuration change.')+'<label><input type="checkbox" name="unresolved"> Already tried initial steps</label>']
+ form.innerHTML=fields[i]+'<button class="primary full">'+pages[i][4]+' &nbsp; →</button>'
+ $('#extras').innerHTML=i===0?'<div class="box"><small>TRY ANOTHER QUESTION</small><br>'+['What is my learning allowance?','Who is the CEO?','What time do new hires report on the first day?'].map(q=>'<button class="sample">'+q+'</button><br>').join('')+'</div><details><summary>Add a policy</summary><input type="file" accept=".txt,.pdf"><button id="upload">Index file</button><p id="status"></p></details>':''
+ document.querySelectorAll('.sample').forEach(b=>b.onclick=()=>{form.elements.question.value=b.textContent;form.requestSubmit()})
+ if(i===0)$('#upload').onclick=async()=>{
+  let status=$('#status'),file=$('[type=file]').files[0];if(!file)return
+  let data=new FormData();data.append('file',file);status.textContent='Indexing…'
+  try{let x=await api('documents',data);status.textContent=x.document+' · '+x.chunks+' sections added'}catch(e){status.textContent=e.message}
+ }
+ form.requestSubmit()
+}
+form.onsubmit=async e=>{
+ e.preventDefault();const n=++version,i=current,d=Object.fromEntries(new FormData(form))
+ if(i===3)d.unresolved=!!d.unresolved
+ out.textContent='Working locally…'
+ try{
+ const x=await api(pages[i][3],d);if(n!==version)return
+ if(i===0)out.innerHTML=title('Policy answer')+tag(x.mode)+box(x.answer)+(x.sources.length?'<h3>Source evidence</h3>'+sources(x.sources):'Best similarity · '+x.bestScore)
+ if(i===1)out.innerHTML=title('Learning path')+'<div class="metric">'+x.hours+' hours · '+x.path.length+' exercises</div><p>'+esc(x.explanation.text)+'</p><h3>Matched skills</h3>'+(x.matched.map(tag).join('')||'None')+'<h3>Role gaps</h3>'+(x.gaps.map(tag).join('')||'None')+ (x.suggestions.length?box('Confirm before adding: '+x.suggestions.join(', ')):'')+steps(x.path.map(c=>[c.skill+' · '+c.hours+'h',c.exercise]))+'<details><summary>Explore skill relationships</summary>'+x.graph.map(a=>'<p>'+esc(a.from+' → '+a.relation+' → '+a.to)+'</p>').join('')+'</details>'
+ if(i===2){
+ out.innerHTML=title('Week one')+tag(x.status)+box(x.briefing.text)+steps(x.days.map((d,k)=>['Day '+(k+1),d]))+'<h3>Requested access</h3><p>'+esc(x.requests.join(' · '))+'</p><div class="row" id="actions"><button class="primary">Approve simulation</button><button>Decline</button></div><details><summary>Workflow and sources</summary>'+box(x.trace.join('\n'))+sources(x.policies)+'</details>'
+ const actions=$('#actions')
+ actions.querySelectorAll('button').forEach((b,k)=>b.onclick=async()=>{try{let y=await api('onboard/'+x.id,{approve:k===0});actions.innerHTML=box([y.status,...y.simulatedTickets].join('\n'));out.querySelector('.tag').textContent=y.status}catch(e){actions.textContent=e.message}})
+ }
+ if(i===3)out.innerHTML=title(x.category)+tag(x.summary.mode)+(x.reference?tag(x.reference+' · '+x.score):'')+box(x.summary.text)+steps([['Possible causes',x.causes],['Troubleshooting',x.steps],['Escalation',x.escalation]])
+ }catch(e){if(n===version)out.textContent=e.message}
+}
+fetch('/api/roles').then(r=>r.json()).then(data=>{roles=data;pages.forEach((p,i)=>{let b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(i);$('nav').append(b)});show(0)}).catch(()=>out.textContent='Open the running Java server at localhost:8080.')
+</script></html>

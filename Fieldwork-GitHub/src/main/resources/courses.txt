@@ -1,0 +1,12 @@
+Java|java programming,core java,java development|6||Design a ticket class and test its state changes.
+SQL|structured query language,postgresql,mysql|4||Join employee and course tables and find missing completions.
+REST|rest api,restful apis,http api,rest apis|4||Design a JSON endpoint with a 400 error case.
+Spring Boot|springboot,spring framework|6|Java,REST|Build and test a Spring controller.
+LLMs|large language models,llm,generative ai|3||Compare two prompts on five employee questions.
+Embeddings|vector search,semantic search,text vectors|4|LLMs|Rank five policies by cosine similarity.
+RAG|retrieval augmented generation,retrieval-augmented generation|5|Embeddings,REST|Return source IDs and abstain on an unknown question.
+Agents|agentic workflows,multi-agent orchestration,ai agents|5|RAG|Implement a tool router with a human approval step.
+Testing|junit,unit tests,unit testing|3|Java|Write regression tests for duplicate approvals.
+Python|python programming,pandas|5||Clean a CSV and report duplicate rows.
+Analytics|data analysis,data analytics|4|SQL,Python|Calculate weekly completion rates and check denominators.
+Troubleshooting|debugging,root cause analysis,technical troubleshooting|3||Reproduce a failed import and document the cause.
